@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>תקרה עם זיז</title>
-<meta name="claude:search" content="הדמיה תלת-ממדית של פרויקט ניסוי, תקרה עם זיז: הסבר המשימה בחמישה שלבים, ודגם משני סרגלי אורן עם סרגלים רוחביים וקאפה. כולל העמסה, מידות, רשימת קניות, חיתוך ושלבי בנייה.">
+<meta name="claude:search" content="הדמיה תלת-ממדית של פרויקט ניסוי, תקרה עם זיז: הסבר המשימה בחמישה שלבים, ודגם משני סרגלי אורן עם סרגלים רוחביים וקאפה. כולל תצוגה מפורקת שמסבירה מה התפקיד של כל חלק, העמסה, מידות, רשימת קניות, חיתוך ושלבי בנייה.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b2b34);--ink:light-dark(#10262c,#eaf4f5);--line:light-dark(#c9d6d9,#2f5661);--deep:#0f4c5c;--sun:#ffc94d}
@@ -27,8 +27,9 @@ ol{margin:0;padding-right:22px}li{margin-bottom:8px}
 #modes{padding-top:16px}#modes button{border-radius:8px}
 main{gap:0}main>div{display:grid;gap:40px}[hidden]{display:none!important}
 .cmp{display:grid;gap:18px}.cmp div{display:grid;gap:5px}.cmp i{display:block;height:16px;background:var(--sun)}.cmp i.b{background:#3f97a8}
+.pt{min-width:760px}.pt th{text-align:right;padding:9px 0 9px 14px;border-bottom:2px solid var(--line)}.pt td,.pt td:last-child{text-align:right;padding:9px 0 9px 14px;font-weight:400}.pt td:first-child{font-weight:700;white-space:nowrap}
 </style></head><body>
-<header><h1>תקרה עם זיז</h1><p>קודם מה המשימה, ואז הדגם שבונים: שני סרגלי אורן. גוררים כדי לסובב.</p><div class="row" id="modes"></div></header>
+<header><h1>תקרה עם זיז</h1><p>קודם מה המשימה, ואז הדגם שבונים: שני סרגלי אורן. בלשונית השלישית רואים מה התפקיד של כל חלק. גוררים כדי לסובב.</p><div class="row" id="modes"></div></header>
 <div id="view" role="img" aria-label="הדגמה תלת-ממדית"></div>
 <section class="bar"><div class="row" id="steps"></div><p id="say" aria-live="polite"></p>
 <label for="kg"><span id="kgt"></span><input id="kg" type="range" min="0" max="100" step="10" value="20"></label><div class="row" id="cams"></div></section>
@@ -43,13 +44,21 @@ main{gap:0}main>div{display:grid;gap:40px}[hidden]{display:none!important}
 <tr><td>חוברת מודפסת: שמות ות"ז, מספר צוות, תיאור, צילום, משקל, חישוב עומס ההרס ואופן הכשל</td><td>70</td></tr>
 <tr><td>תוצאת הניסוי: העומס על הזיז בזמן ההרס, חלקי משקל הדגם</td><td>30</td></tr></table>
 <p>כל אחד בצוות צריך לדעת להסביר את הפרויקט. גם ההצגה האישית היא חלק מהציון.</p></section></div>
-<section><h2>מי מביא מה</h2><table><tr><td>אתם</td><td>הדגם והחוברת המודפסת</td></tr><tr><td>המרצה</td><td>בלוקים, תושבות עץ ומשקולות</td></tr></table></section></div><div id="p1" hidden></div></main>
+<section><h2>מי מביא מה</h2><table><tr><td>אתם</td><td>הדגם והחוברת המודפסת</td></tr><tr><td>המרצה</td><td>בלוקים, תושבות עץ ומשקולות</td></tr></table></section></div><div id="p1" hidden></div><div id="p2" hidden></div></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>{
 const D={"cx": [50, 230, 610, 725, 840], "z": 150, "kx": [600, 850], "w": {"שני סרגלים ראשיים": 360, "סרגלים רוחביים": 197, "משולשי חיזוק": 19, "קאפה 25×60": 82, "דבק": 10}, "W": 669, "Whi": 726, "Pu": 100, "s20": 6, "s50": 16, "F": 32.0, "defl": 3.5, "ntri": 14, "m": [0, 0, 0, 0, 0, 0.0179, 0.0774, 0.1369, 0.1964, 0.256, 0.3155, 0.375, 0.4345, 0.494, 0.5536, 0.6131, 0.6726, 0.7321, 0.7917, 0.8512, 0.9107, 0.9702, 0.9286, 0.7857, 0.6462, 0.5198, 0.4072, 0.3083, 0.2231, 0.1517, 0.094, 0.0501, 0.0198, 0.0034, 0.0, 0.0]},$=i=>document.getElementById(i),box=$('view'),pine='#d9a45b',birch='#f3d9a8',card='#b98a56';
 const M=[{n:'המשימה',s:[['1. הדגם','זה מה שאתם בונים: פלטה של 90 על 60 ס"מ, עד 700 גרם. איך היא בנויה מבפנים, זו ההחלטה שלכם.'],['2. הסמכים','הדגם מונח חופשי על שתי תושבות עץ, בלי הדבקה. 35 הס"מ שנשארים באוויר הם הזיז.'],['3. משקל נגדי','קודם שמים שתי משקולות של 10 ק"ג מעל הסמך הקיצוני, כדי שהדגם לא יתהפך. הן לא נספרות.'],['4. העמסת הזיז','אחר כך שתי משקולות של 10 ק"ג על הזיז, זו לצד זו. בודקים שקיעה ויציבות.'],['5. עד הרס','מוסיפים עוד ועוד משקל, קודם בצד הנגדי ואז על הזיז, עד שהדגם נשבר. רק המשקל שעל הזיז נספר.']]},
 {n:'הדגם שבונים',s:[['1. שני סרגלים','שני סרגלי אורן באורך 90 ס"מ, עומדים על הצד הצר: 4 ס"מ לגובה ו-1 ס"מ לרוחב. הם נושאים את כל העומס.'],['2. סרגלים רוחביים','חמישה סרגלים באורך 60 ס"מ מודבקים מעל, ואחד קצר בין הסרגלים מעל הסמך הפנימי.'],['3. משולשי חיזוק','משולשים קטנים מעץ בכל חיבור, כדי שהסרגלים הדקים לא יתגלגלו הצידה.'],['4. משטח','קאפה חלקה של 25 על 60 ס"מ מודבקת על אזור ההעמסה בזיז.'],['5. העמסה','']]}];
+const P=[
+['סרגלים ראשיים','2 סרגלי אורן 10×40, אורך 90 ס"מ','לכל אורך הדגם, על הצד הצר','נושאים את כל המשקל ומעבירים אותו לסמכים. הם עומדים על הצד הצר כי בעמידה הם חזקים פי 4 מאשר בשכיבה.','אין דגם. כאן גם צפוי השבר.',0,[330,-35,150]],
+['רוחביים בזיז','3 סרגלים 6×20, אורך 60 ס"מ','מעל הסרגלים, מתחת לקאפה','מחזיקים את הקאפה, מחברים בין שני הסרגלים ונותנים את הרוחב של 60 ס"מ.','הקאפה נשענת רק על שני קווים, ועלולה להתכופף או להישבר.',130,[840,46,-240]],
+['רוחביים בשדה','2 סרגלים 6×20, אורך 60 ס"מ','אחד מעל הסמך הקיצוני ואחד בשדה','שומרים על הסרגלים מקבילים וזקופים בחלק האחורי.','הסרגלים חופשיים לזוז הצידה או להתגלגל.',130,[140,46,-240]],
+['סרגל קצר','סרגל 6×20, אורך 29 ס"מ','בין שני הסרגלים, מעל הסמך הפנימי','מונע מהסרגלים להתגלגל בדיוק במקום שבו המאמץ הכי גדול.','סרגל עלול ליפול על הצד לפני שהעץ מגיע לחוזק שלו.',0,[550,-25,0]],
+['משולשי חיזוק','14 משולשים 3×3 ס"מ מלבוד 6 מ"מ','בפינות, איפה שסרגל פוגש סרגל','מגדילים את שטח ההדבקה ושומרים על פינה ישרה. זו תוספת שלנו.','החיבור נשען רק על פס הדבקה צר של 1 על 2 ס"מ.',60,[60,60,150]],
+['קאפה','קאפה 5 מ"מ, 25×60 ס"מ','מעל הזיז, על הרוחביים','נותנת את המשטח החלק והאופקי שהמשקולות יושבות עליו. לא נספרת בחוזק.','לא עומדים בדרישה למשטח חלק.',240,[725,60,0]]];
+M.push({n:'מה כל חלק עושה',s:[['הכול מפורק','הדגם פתוח לחלקים. לוחצים על שם של חלק כדי לראות אותו במקום שלו ולקרוא מה הוא עושה.'],...P.map((p,i)=>[(i+1)+'. '+p[0],`<b>${p[1]}.</b> ${p[3]} <b>בלעדיו:</b> ${p[4]}`])]});
 const V={'מבט כללי':[-780,500,980],'מהצד':[0,20,1400],'מלמטה':[-620,-330,900],'מלמעלה':[0,1400,1]};
 let mode=0,step=0,kg=20,cur='מבט כללי';
 const R=new THREE.WebGLRenderer({antialias:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,1,8000);
@@ -67,48 +76,55 @@ const sup=grp();for(const x of[50,550]){block(sup,x,-10,0,40,20,600,'#8a5a2b');f
 // המשימה
 const t=grp(),arm=grp(t);arm.position.x=-100;block(t,275,30,0,550,60,600,'#4a90d9');{const m=block(arm,725,30,0,350,60,600,'#8cc0f2');m.position.x+=100}
 const label=(G,s,x,y,z,h=46)=>{const c=document.createElement('canvas'),k=c.getContext('2d'),f='500 44px Rubik,Arial';k.font=f;c.width=k.measureText(s).width+36;c.height=66;k.font=f;k.direction='rtl';k.fillStyle='#fff';k.fillRect(0,0,c.width,66);k.fillStyle='#10262c';k.textAlign='center';k.textBaseline='middle';k.fillText(s,c.width/2,35);
- const q=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));q.material.map.minFilter=THREE.LinearFilter;q.scale.set(h*c.width/66,h,1);q.position.copy(v3(x,y,z));G.add(q);return q};
+ const q=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));q.material.map.minFilter=THREE.LinearFilter;q.scale.set(h*c.width/66,h,1);q.position.copy(v3(x,y,z));q.renderOrder=9;G.add(q);return q};
 const dims=grp(t),line=(...p)=>dims.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p.map(q=>v3(...q))),new THREE.LineBasicMaterial({color:'#fff'})));
 for(const[a,b,s]of[[550,900,'זיז 35'],[50,550,'שדה 50'],[0,50,'5']]){line([a,-30,330],[b,-30,330],[a,-5,330],[a,-55,330],[b,-5,330],[b,-55,330]);label(dims,s,(a+b)/2,-85,330)}
 line([935,60,-300],[935,60,300],[920,60,-300],[950,60,-300],[920,60,300],[950,60,300]);label(dims,'60',990,60,0);
 const tagG=label(t,'נגדי, לא נספר',130,170,0),tagP=label(t,'נספר',725,170,0);
 const deckOf=(G,h)=>{const d=block(G,450,h+.6,0,900,1.2,600,'#e9dcc6');d.material.transparent=true;return d};
 const cross=(G,x,h,z0,z1)=>{stick(G,v3(x-6,5,z0),v3(x-6,h-5,z1),xAx);stick(G,v3(x+6,h-5,z0),v3(x+6,5,z1),xAx)};
+const parts=[],pt=(m,p)=>{m.userData={p,y:m.position.y,c:m.material.color.getHex()};m.material.transparent=true;parts.push(m);return m};
 const a=grp(),ag=[0,1,2,3].map(()=>grp(a)),live=[];
-for(const z of[-D.z,D.z]){block(ag[0],450,20,z,900,40,10,pine);D.m.forEach((m,i)=>{for(const y of[10,30])live.push([block(ag[0],12.5+25*i,y,z,25,20.2,10.4,pine,0),m,y>20])});
+for(const z of[-D.z,D.z]){pt(block(ag[0],450,20,z,900,40,10,pine),0);D.m.forEach((m,i)=>{for(const y of[10,30])live.push([block(ag[0],12.5+25*i,y,z,25,20.2,10.4,pine,0),m,y>20])});
  for(const x of D.cx)tri(x,z,-Math.sign(z),40);for(const d of[-1,1])tri2(550,z,-Math.sign(z),d)}
-function tri(x,z,s,y){const q=new THREE.Shape();q.moveTo(0,0);q.lineTo(s*30,0);q.lineTo(0,-30);const e=new THREE.ExtrudeGeometry(q,{depth:6,bevelEnabled:false});e.rotateY(-Math.PI/2);put(ag[2],e,birch,v3(x-3,y,z+s*5))}
-function tri2(x,z,s,d){const q=new THREE.Shape();q.moveTo(0,0);q.lineTo(30,0);q.lineTo(0,30);const e=new THREE.ExtrudeGeometry(q,{depth:6,bevelEnabled:false});e.rotateX(Math.PI/2);e.scale(d,1,s);const m=put(ag[2],e,birch,v3(x-d*3,34,z+s*5));m.material.side=THREE.DoubleSide}
-for(const x of D.cx)block(ag[1],x,43,0,20,6,600,'#e8a868');block(ag[1],550,20,0,6,20,290,'#e8a868');
-const da=block(ag[3],(D.kx[0]+D.kx[1])/2,48.5,0,D.kx[1]-D.kx[0],5,600,'#f4f4f0');da.material.transparent=true;
+function tri(x,z,s,y){const q=new THREE.Shape();q.moveTo(0,0);q.lineTo(s*30,0);q.lineTo(0,-30);const e=new THREE.ExtrudeGeometry(q,{depth:6,bevelEnabled:false});e.rotateY(-Math.PI/2);pt(put(ag[2],e,birch,v3(x-3,y,z+s*5)),4)}
+function tri2(x,z,s,d){const q=new THREE.Shape();q.moveTo(0,0);q.lineTo(30,0);q.lineTo(0,30);const e=new THREE.ExtrudeGeometry(q,{depth:6,bevelEnabled:false});e.rotateX(Math.PI/2);e.scale(d,1,s);const m=pt(put(ag[2],e,birch,v3(x-d*3,34,z+s*5)),4);m.material.side=THREE.DoubleSide}
+for(const x of D.cx)pt(block(ag[1],x,43,0,20,6,600,'#e8a868'),x>550?1:2);pt(block(ag[1],550,20,0,6,20,290,'#e8a868'),3);
+const da=pt(block(ag[3],(D.kx[0]+D.kx[1])/2,48.5,0,D.kx[1]-D.kx[0],5,600,'#f4f4f0'),5);da.material.transparent=true;
+const tags=P.map((p,i)=>label(a,(i+1)+'. '+p[0],...p[6],40));
 // משקולות
 let W=[];const weights=(h,p,g,parent)=>{W.forEach(m=>m.parent.remove(m));W=[];for(const[n,x0,G,c]of[[p/20,595,parent,'#ffc94d'],[g/20,0,sc,'#7f8d92']])for(const z of[-150,150])for(let k=0;k<n;k++){const f=Math.min(1,n-k),m=block(G,x0+130,(mode&&!x0?46.5:h)+k*19+9.5*f,z,260,19*f-1,260,c);if(G!=sc)m.position.x+=100;W.push(m)}};
 const wood=new THREE.Color(),hot=new THREE.Color(),tint=(m,c,u,h)=>{wood.set(c);m.material.color.copy(u>.03?wood.lerp(hot.set(h),.25+.75*Math.min(1,u)):wood)};
 const btn=(l,on,k)=>l.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==on}">${s}</button>`).join('');
-function draw(){const s=M[mode].s,load=mode&&step==4;t.visible=mode==0;a.visible=mode==1;sup.visible=mode>0||step>0;
- ag.forEach((q,i)=>q.visible=i<=step);da.material.opacity=load?.5:1;
+function draw(){const s=M[mode].s,load=mode==1&&step==4;t.visible=mode==0;a.visible=mode>0;sup.visible=mode>0||step>0;
+ ag.forEach((q,i)=>q.visible=mode==2||i<=step);
+ parts.forEach(m=>{const{p,y,c}=m.userData,sel=mode==2&&step==p+1,dim=mode==2&&step&&!sel;m.position.y=y+(mode==2&&!step?P[p][5]:0);m.material.opacity=dim?.22:1;m.material.depthWrite=!dim;m.material.color.setHex(sel?0xffc94d:c)});da.material.opacity=load?.5:da.material.opacity;
+ tags.forEach((q,i)=>{q.visible=mode==2&&(!step||step==i+1);q.position.y=P[i][6][1]+(step?(i==3?100:45):P[i][5]+(i==3?-20:0))});
  arm.rotation.z=!mode&&step>3?.3:0;dims.visible=step<4;tagG.visible=step>1;tagP.visible=step>2;tagG.position.y=step>3?230:150;tagP.position.y=step>3?200:150;
  mode?weights(51.5,load?kg:0,load?kg:0,sc):weights(60.5,step>3?80:step>2?20:0,step>3?80:step>1?20:0,arm);
  live.forEach(([m,q,up])=>{m.visible=load;tint(m,pine,load?q*kg/D.Pu:0,up?'#1f8fe0':'#e0402f')});
- $('modes').innerHTML=btn(M.map(m=>m.n),mode);$('steps').innerHTML=btn(s.map(q=>q[0]),step);[0,1].forEach(i=>$('p'+i).hidden=i!=mode);
+ $('modes').innerHTML=btn(M.map(m=>m.n),mode);$('steps').innerHTML=btn(s.map(q=>q[0]),step);[0,1,2].forEach(i=>$('p'+i).hidden=i!=mode);
  $('say').innerHTML=!load?s[step][1]:`<b class="t">כחול: מתיחה.</b> <b class="c">אדום: לחיצה.</b> `+(kg>=D.Pu?'הגעתם לעומס ההרס המחושב':'עומס ההרס המחושב')+`: כ-${D.Pu} ק"ג. השבר צפוי בסרגל, מעל הסמך הפנימי. מאמץ בעומס הזה: כ-${Math.round(kg*D.s50/50)} מגפ"ס.`;
  $('kgt').textContent=`משקל על הזיז: ${kg} ק"ג, ואותו משקל נגדי`+(kg==20?' (ההעמסה הראשונה בניסוי)':'');$('kg').parentNode.style.display=load?'':'none';paint()}
 const paint=()=>R.render(sc,cam);oc.addEventListener('change',paint);
 const look=k=>{cur=k;const s=Math.max(1,1.45/cam.aspect);oc.target.set(0,-70,0);cam.position.set(...V[k].map(q=>q*s));oc.update();paint();$('cams').innerHTML=btn(Object.keys(V),Object.keys(V).indexOf(k))};
 const on=(id,f)=>$(id).onclick=e=>{const q=e.target.closest('button');if(q){const i=+q.dataset.i;f(i);$(id).children[i].focus()}};
-on('modes',i=>{mode=i;step=i?4:0;draw();look('מבט כללי')});on('steps',i=>{step=i;draw()});on('cams',i=>look(Object.keys(V)[i]));$('kg').oninput=e=>{kg=+e.target.value;draw()};
+on('modes',i=>{mode=i;step=[0,4,0][i];draw();look('מבט כללי')});on('steps',i=>{step=i;draw()});on('cams',i=>look(Object.keys(V)[i]));$('kg').oninput=e=>{kg=+e.target.value;draw()};
 // לוחות מידע
 const X=x=>30+(900-x)*.9,Y=y=>105-y*.9,L=(p,q,r,s,w,c='#c98a3c')=>`<line x1="${X(p)}" y1="${Y(q)}" x2="${X(r)}" y2="${Y(s)}" stroke="${c}" stroke-width="${w}"/>`;
 const side=(h,body)=>`<div class="scroll"><svg viewBox="-14 0 914 185" role="img" aria-label="מבט צד עם מידות">${body}`+[50,550].map(x=>`<path d="M${X(x)} ${Y(0)}l-11 20h22z" fill="currentColor"/>`).join('')+[[0,50,5],[50,550,50],[550,900,35]].map(([p,q,s])=>L(p,-52,q,-52,1.5,'currentColor')+[p,q].map(x=>L(x,-46,x,-58,1.5,'currentColor')).join('')+`<text x="${X((p+q)/2)}" y="${Y(-74)}" text-anchor="middle">${s}</text>`).join('')+`<text x="${X(900)-24}" y="${Y(h/2-4)}">${h/10}</text></svg></div>`;
 const tb=r=>`<table>${r.map(([p,q])=>`<tr><td>${p}</td><td>${q}</td></tr>`).join('')}</table>`;
 const info=(title,h,body,note,buy,O)=>`<section><h2>${title}, מידות בס"מ</h2>${side(h,body)}<p>${note}</p></section><div class="two"><section><h2>רשימת קניות</h2>${tb(buy)}</section><section><h2>משקל משוער</h2>${tb([...Object.entries(O.w).map(([k,v])=>[k,v+' גרם']),['סך הכול, מתוך 700 מותרים',O.W+' גרם']])}</section></div>`;
 $('p1').innerHTML=info('הדגם מהצד',40,L(0,20,900,20,36)+D.cx.map(x=>L(x-10,43,x+10,43,6,'#e07b39')).join('')+L(D.kx[0],49,D.kx[1],49,5,'currentColor'),'כתום: סרגלים רוחביים. הקו הדק מעל הזיז: קאפה. המרחק בין שני הסרגלים הוא 29 ס"מ פנים לפנים, כדי שכל ערמת משקולות תשב בדיוק מעל סרגל.',
- [['סרגל אורן 10×40 מ"מ, 90 ס"מ, ישר ובלי סיקוסים (צריך 2, השאר לבחירה ולניסיון)',4],['סרגל אורן 6×20 מ"מ (צריך 3.3 מ\')','4&nbsp;מ\''],['קאפה 5 מ"מ, 25×60 ס"מ',1],['דבק נגרים',1],['מלחציים או אטבים',10]],D)+
-`<div class="two"><section><h2>רשימת חיתוך</h2>${tb([['סרגל 10×40, אורך 90 ס"מ',2],['סרגל 6×20, אורך 60 ס"מ',5],['סרגל 6×20, אורך 29 ס"מ',1],['משולש 3×3 ס"מ מעובי 6 מ"מ',D.ntri],['קאפה 25×60 ס"מ',1]])}</section>
+ [['סרגל אורן 10×40 מ"מ, 90 ס"מ, ישר ובלי סיקוסים (2 לדגם, 1 לניסיון, 3 רזרבה)',6],['סרגל אורן 6×20 מ"מ, 60 ס"מ (5 לדגם)',10],['סרגל אורן 6×20 מ"מ, 29 ס"מ (1 לדגם)',3],['שארית לבוד 6 מ"מ, 10×20 ס"מ, למשולשים',2],['קאפה 5 מ"מ, גיליון 50×70 ס"מ (1 לדגם)',2],['דבק נגרים',1],['מלחציים או אטבים',12]],D)+
+`<div class="two"><section><h2>רשימת חיתוך</h2>${tb([['סרגל 10×40, אורך 90 ס"מ',2],['סרגל 6×20, אורך 60 ס"מ',5],['סרגל 6×20, אורך 29 ס"מ',1],['משולש 3×3 ס"מ מלבוד 6 מ"מ',D.ntri],['קאפה 25×60 ס"מ',1]])}</section>
 <section><h2>תוצאות החישוב</h2>${tb([['עומס הרס צפוי על הזיז',`כ-${D.Pu} ק"ג`],['מאמץ כפיפה ב-20 ק"ג',D.s20+' מגפ"ס'],['מאמץ כפיפה ב-50 ק"ג',D.s50+' מגפ"ס'],['חוזק העץ שהנחנו',D.F+' מגפ"ס'],['שקיעה ב-50 ק"ג, 17.5 ס"מ מהסמך',D.defl+' מ"מ']])}</section></div>
+<section><h2>למדוד את העץ בחנות</h2><p>המידות כאן הן המידות האמיתיות של העץ. סרגל שנמכר כ-10×40 יכול להיות בפועל 7×36, ואז עומס ההרס המחושב יורד לכ-${Math.round(D.Pu*.564)} ק"ג.</p></section>
 <section><h2>סדר העבודה</h2><ol><li><b>שוקלים</b> את כל החלקים לפני הדבקה. באורן כבד מעט יותר המשקל עולה לכ-${D.Whi} גרם, מעל המותר. אם זה קורה, מקטינים את הסרגלים הרוחביים.</li><li><b>שוברים סרגל ניסיון אחד</b> באותם מרחקים. סרגל אחד אמור להחזיק בערך חצי מהעומס. זה נותן מספר אמיתי לחוברת.</li><li><b>מסמנים</b> 5 ס"מ ו-55 ס"מ מהקצה: שם יושבים הסמכים.</li><li><b>מדביקים</b> סרגלים רוחביים, אחר כך משולשים, ובסוף קאפה. מהדקים ומייבשים לילה.</li><li><b>מסמנים על הקאפה</b> איפה לשים כל משקולת, כך שמרכזה מעל הסרגל.</li><li><b>שוקלים ומצלמים</b> את הדגם המוכן, ומשלימים את החוברת.</li></ol>
 <p>אלה חישובים, לא ניסיון. חוזק העץ, משקל העץ ומשקל הקאפה הם הנחות. לא נבדק חוזק ההדבקה.</p></section>
 <section><h2>לשאול את המרצה לפני שקונים</h2><ol><li>האם מספיק משטח חלק רק על הזיז, או שצריך על כל 90 הס"מ?</li><li>האם שני סרגלים עם סרגלים רוחביים נחשבים ליותר מאלמנט אחד?</li></ol></section>`;
+$('p2').innerHTML=`<section><h2>איזה חלק הולך לאן</h2><div class="scroll"><table class="pt"><tr>${['חלק','מה לקחת','איפה זה יושב','מה זה עושה','מה קורה בלעדיו'].map(q=>`<th>${q}</th>`).join('')}</tr>${P.map((p,i)=>`<tr>${[(i+1)+'. '+p[0],...p.slice(1,5)].map(q=>`<td>${q}</td>`).join('')}</tr>`).join('')}</table></div></section>
+<section><h2>איך המשקל עובר</h2><ol><li>המשקולת יושבת על הקאפה.</li><li>הקאפה נשענת על הסרגלים הרוחביים.</li><li>הרוחביים מעבירים לשני הסרגלים הראשיים.</li><li>הסרגלים הראשיים מתכופפים מעל הסמך הפנימי. למעלה העץ נמתח, למטה הוא נלחץ.</li><li>המשקל הנגדי מחזיק את הצד השני, כדי שהדגם לא יתהפך.</li></ol></section>`;
 const u=new URLSearchParams(location.search);if(u.has('m')){mode=+u.get('m');step=+u.get('s');cur=Object.keys(V)[+u.get('v')||0]}
 draw();const ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();look(cur)});ro.observe(box);
 }</script></body></html>
