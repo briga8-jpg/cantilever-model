@@ -27,7 +27,7 @@ ol{margin:0;padding-right:22px}li{margin-bottom:8px}
 #modes{padding-top:16px}#modes button{border-radius:8px}
 main{gap:0}main>div{display:grid;gap:40px}[hidden]{display:none!important}
 .cmp{display:grid;gap:18px}.cmp div{display:grid;gap:5px}.cmp i{display:block;height:16px;background:var(--sun)}.cmp i.b{background:#3f97a8}
-.pt{min-width:760px}.pt th{text-align:right;padding:9px 0 9px 14px;border-bottom:2px solid var(--line)}.pt td,.pt td:last-child{text-align:right;padding:9px 0 9px 14px;font-weight:400}.pt td:first-child{font-weight:700;white-space:nowrap}
+.pt{min-width:900px}.pt td:nth-child(3){font-weight:700}.pt th{text-align:right;padding:9px 0 9px 14px;border-bottom:2px solid var(--line)}.pt td,.pt td:last-child{text-align:right;padding:9px 0 9px 14px;font-weight:400}.pt td:first-child{font-weight:700;white-space:nowrap}
 </style></head><body>
 <header><h1>תקרה עם זיז</h1><p>קודם מה המשימה, ואז הדגם שבונים: שני סרגלי אורן. בלשונית השלישית רואים מה התפקיד של כל חלק. גוררים כדי לסובב.</p><div class="row" id="modes"></div></header>
 <div id="view" role="img" aria-label="הדגמה תלת-ממדית"></div>
@@ -123,7 +123,8 @@ $('p1').innerHTML=info('הדגם מהצד',40,L(0,20,900,20,36)+D.cx.map(x=>L(x-
 <section><h2>סדר העבודה</h2><ol><li><b>שוקלים</b> את כל החלקים לפני הדבקה. באורן כבד מעט יותר המשקל עולה לכ-${D.Whi} גרם, מעל המותר. אם זה קורה, מקטינים את הסרגלים הרוחביים.</li><li><b>שוברים סרגל ניסיון אחד</b> באותם מרחקים. סרגל אחד אמור להחזיק בערך חצי מהעומס. זה נותן מספר אמיתי לחוברת.</li><li><b>מסמנים</b> 5 ס"מ ו-55 ס"מ מהקצה: שם יושבים הסמכים.</li><li><b>מדביקים</b> סרגלים רוחביים, אחר כך משולשים, ובסוף קאפה. מהדקים ומייבשים לילה.</li><li><b>מסמנים על הקאפה</b> איפה לשים כל משקולת, כך שמרכזה מעל הסרגל.</li><li><b>שוקלים ומצלמים</b> את הדגם המוכן, ומשלימים את החוברת.</li></ol>
 <p>אלה חישובים, לא ניסיון. חוזק העץ, משקל העץ ומשקל הקאפה הם הנחות. לא נבדק חוזק ההדבקה.</p></section>
 <section><h2>לשאול את המרצה לפני שקונים</h2><ol><li>האם מספיק משטח חלק רק על הזיז, או שצריך על כל 90 הס"מ?</li><li>האם שני סרגלים עם סרגלים רוחביים נחשבים ליותר מאלמנט אחד?</li></ol></section>`;
-$('p2').innerHTML=`<section><h2>איזה חלק הולך לאן</h2><div class="scroll"><table class="pt"><tr>${['חלק','מה לקחת','איפה זה יושב','מה זה עושה','מה קורה בלעדיו'].map(q=>`<th>${q}</th>`).join('')}</tr>${P.map((p,i)=>`<tr>${[(i+1)+'. '+p[0],...p.slice(1,5)].map(q=>`<td>${q}</td>`).join('')}</tr>`).join('')}</table></div></section>
+const BUY=['6 סרגלים','10 סרגלים, יחד לחלקים 2 ו-3','10 סרגלים, יחד לחלקים 2 ו-3','3 סרגלים','2 שאריות לבוד של 10×20 ס"מ','2 גיליונות של 50×70 ס"מ'];
+$('p2').innerHTML=`<section><h2>איזה חלק הולך לאן</h2><div class="scroll"><table class="pt"><tr>${['חלק','כמה נכנס לדגם','כמה לקנות, עם רזרבה','איפה זה יושב','מה זה עושה','מה קורה בלעדיו'].map(q=>`<th>${q}</th>`).join('')}</tr>${P.map((p,i)=>`<tr>${[(i+1)+'. '+p[0],p[1],BUY[i],...p.slice(2,5)].map(q=>`<td>${q}</td>`).join('')}</tr>`).join('')}</table></div></section>
 <section><h2>איך המשקל עובר</h2><ol><li>המשקולת יושבת על הקאפה.</li><li>הקאפה נשענת על הסרגלים הרוחביים.</li><li>הרוחביים מעבירים לשני הסרגלים הראשיים.</li><li>הסרגלים הראשיים מתכופפים מעל הסמך הפנימי. למעלה העץ נמתח, למטה הוא נלחץ.</li><li>המשקל הנגדי מחזיק את הצד השני, כדי שהדגם לא יתהפך.</li></ol></section>`;
 const u=new URLSearchParams(location.search);if(u.has('m')){mode=+u.get('m');step=+u.get('s');cur=Object.keys(V)[+u.get('v')||0]}
 draw();const ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();look(cur)});ro.observe(box);
